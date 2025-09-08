@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Island Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body> 
+  <div id="rewardDisplay" style="position: fixed; top: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 8px; font-family: sans-serif;">
+    <strong>Coins:</strong> <span id="coinsCount">0</span><br/>
+    <strong>Special Items:</strong> <span id="specialItemsList">None</span>
+  </div> 
+
+  <div id="questContainer" class="quest-container">
+    <h3 style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px 0;">
+      Quests
+      <button id="toggleQuestsBtn" style="font-size: 0.8em; padding: 2px 6px; cursor: pointer;">−</button>
+    </h3>
+    <ul id="questList"></ul>
+  </div>
+ 
+  <div class="container">
+    <div class="sidebar">
+      <h2 class="sidebar-title">Elements</h2>
+      <div class="items-list">
+        <div class="item" draggable="true" data-type="tree">
+          <img src="tree.png" alt="Tree" draggable="false" />
+        </div>
+         
+        <div class="item" draggable="true" data-type="animal">
+          <img src="cow.png" alt="Animal" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="flower">
+            <img src="lotus-6404566_960_720-removebg-preview.png" alt="Flower" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="house">
+            <img src="new-houses-pictures-xkuyiidgdfmvtq2p-removebg-preview.png" alt="house" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="dog">
+            <img src="2011_194_048_711-removebg-preview.png" alt="Dog" draggable="false"/>
+        </div>
+
+        <div class="item" draggable="true" data-type="dog1">
+            <img src="OIP-removebg-preview.png" alt="dog1" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="house1">
+            <img src="R__1_-removebg-preview.png" alt="house1" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="house2">
+            <img src="R-removebg-preview.png" alt="house2" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="palmtree">
+            <img src="R(1)-removebg-preview.png" alt="palmtree" draggable="false" />
+        </div>
+        
+        <div class="item" draggable="true" data-type="bird">
+            <img src="photo-1448227922836-6d05b3f8b663-removebg-preview.png" alt="bird" draggable="false"/>
+        </div>
+
+        <div class="item" draggable="true" data-type="car">
+            <img src="car.png" alt="car" draggable="false"/>
+        </div>
+
+        <div class="item" draggable="true" data-type="car1">
+            <img src="ai-generated-suv-car-side-view-png-removebg-preview.png" alt="car1" draggable="false" />
+        </div>
+
+        <div class="item" draggable="true" data-type="car2">
+            <img src="OIP__1_-removebg-preview (1).png" alt="car2" draggable="false"/>
+        </div>
+
+        <div class="item" draggable="true" data-type="pool">
+            <img src="pool-removebg-preview.png" alt="pool" draggable="false"/>
+        </div>
+
+        <div class="item" draggable="true" data-type="umbrella">
+            <img src="122_15-removebg-preview.png" alt="pool" draggable="false"/>
+        </div>
+
+        <div class="item" draggable="true" data-type="light">
+            <img src="Best-Solar-Powered-Outdoor-Lights-3-removebg-preview.png" alt="light" draggable="false"/>
+        </div>
+      </div>
+
+      <!-- Special Items -->
+       <div id="specialItemsContainer" class="sidebar-section">
+    <h3>Special Items</h3>
+    <!-- unlocked special items will appear here dynamically -->
+  </div>
+       
+    </div>
+
+    <div class="island" id="island">
+      <div id="weatherOverlay" class="weather-overlay"></div>
+      <div class="rain"></div>
+    <div class="mist"></div>
+    </div>
+  </div>
+
+  <!-- Custom message box for quest completion -->
+<div id="customMessageBox" style="
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  z-index: 2000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+"></div>
+
+<!-- 🎁 Special Reward Modal -->
+<div id="specialRewardModal" class="reward-modal">
+  <div class="reward-content">
+    <div class="sparkles"></div>
+    <h2>🎁 You Unlocked a Special Item!</h2>
+    <img id="rewardItemImage" src="" alt="Special Item" />
+    <p id="rewardItemName"></p>
+    <button id="rewardOkBtn">OK</button>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
